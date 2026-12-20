@@ -15,6 +15,11 @@ describe('parseEnv', () => {
     expect(env.turnstileSiteKey).toBeUndefined();
   });
 
+  it('treats an empty optional value as unset (Vite passes `KEY=` lines as "")', () => {
+    expect(parseEnv({ ...valid, VITE_TURNSTILE_SITE_KEY: '' }).turnstileSiteKey).toBeUndefined();
+    expect(parseEnv({ ...valid, VITE_DEMO: '' }).demo).toBe(false);
+  });
+
   it('flags demo mode', () => {
     expect(parseEnv({ ...valid, VITE_DEMO: '1' }).demo).toBe(true);
   });

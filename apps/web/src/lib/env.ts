@@ -20,8 +20,12 @@ export type Env = {
 
 const trim = (url: string) => url.replace(/\/+$/, '');
 
+/** Vite reads `KEY=` as "": same as unset, so optional keys stay optional. */
+const dropEmpty = (raw: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(raw).filter(([, v]) => v !== ''));
+
 export function parseEnv(raw: Record<string, unknown>): Env {
-  const result = schema.safeParse(raw);
+  const result = schema.safeParse(dropEmpty(raw));
   if (!result.success) {
     const keys = result.error.issues.map((i) => i.path.join('.')).join(', ');
     throw new Error(`Invalid env: ${keys}. See docs/RUNBOOK.md.`);
