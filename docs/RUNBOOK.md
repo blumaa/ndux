@@ -21,11 +21,11 @@
 2. DONE 2026-12-20. `pnpm db:push` (17 migrations).
 3. DONE. `pnpm db:types`.
 4. Admin: Auth dashboard add user (signup disabled). `update public.profiles set role='admin' where id='<uid>';` (insert if missing).
-5. Images: `SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SECRET_KEY=sb_secret_... pnpm media:import`.
+5. DONE (16 files). Images: `SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SECRET_KEY=sb_secret_... pnpm media:import`.
 6. Auth URL config: site URL + redirect `https://<vercel-domain>/admin/**`.
-7. Functions: `supabase functions deploy book calendar-connect calendar-oauth-callback calendar-renew calendar-webhook sync-inbound sync-outbound` (`verify_jwt=false` in `config.toml`).
-8. Secrets: `supabase secrets set SITE_ORIGIN=https://<vercel-domain> TURNSTILE_SECRET=... RATE_LIMIT_SALT=<random> GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... OAUTH_STATE_SECRET=<random> CRON_SECRET=<random>`.
-9. SQL editor: `select vault.create_secret('https://<ref>.supabase.co','project_url');` and `select vault.create_secret('<same CRON_SECRET>','cron_secret');` then `select public.calendar_cron_install();`.
+7. DONE. Functions: `pnpm exec supabase functions deploy book calendar-connect calendar-oauth-callback calendar-renew calendar-webhook sync-inbound sync-outbound --use-api` (no Docker). `config.toml` gives each `verify_jwt=false` + shared `import_map` (test: `scripts/functions-config.test.mjs`). Google functions exit at boot until Google secrets set.
+8. PARTLY DONE: `RATE_LIMIT_SALT`, `OAUTH_STATE_SECRET`, `CRON_SECRET` set (random). Still need `SITE_ORIGIN`, `TURNSTILE_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`. Command: `supabase secrets set SITE_ORIGIN=https://<vercel-domain> TURNSTILE_SECRET=... RATE_LIMIT_SALT=<random> GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... OAUTH_STATE_SECRET=<random> CRON_SECRET=<random>`.
+9. DONE (Vault `project_url` + `cron_secret`, 4 cron jobs). Ticks skip Edge calls until calendar connected. SQL editor: `select vault.create_secret('https://<ref>.supabase.co','project_url');` and `select vault.create_secret('<same CRON_SECRET>','cron_secret');` then `select public.calendar_cron_install();`.
 10. Admin, Booking settings: "Connect Google Calendar". Set real hours, overrides, prices.
 
 ## Deploy (user)

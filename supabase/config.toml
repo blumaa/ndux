@@ -415,21 +415,28 @@ enabled = true
 # Edge Functions verify their own callers (Turnstile, OAuth state, channel token, CRON_SECRET).
 [functions.book]
 verify_jwt = false
+import_map = "./functions/deno.json"
 
 [functions.calendar-connect]
 verify_jwt = false
+import_map = "./functions/deno.json"
 
 [functions.calendar-oauth-callback]
 verify_jwt = false
+import_map = "./functions/deno.json"
 
 [functions.calendar-webhook]
 verify_jwt = false
+import_map = "./functions/deno.json"
 
 [functions.sync-inbound]
 verify_jwt = false
+import_map = "./functions/deno.json"
 
 [functions.sync-outbound]
 verify_jwt = false
+import_map = "./functions/deno.json"
 
 [functions.calendar-renew]
 verify_jwt = false
+import_map = "./functions/deno.json"
