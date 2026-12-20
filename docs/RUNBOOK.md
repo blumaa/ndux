@@ -20,7 +20,7 @@
 1. DONE. Project `ndux`, ref `grrbhmaqpkdmxifrhqcf` (us-east-1). `npx supabase link --project-ref grrbhmaqpkdmxifrhqcf`. New ref: update `SUPABASE_HOST` in `csp.test.ts` + `vercel.json`.
 2. DONE 2026-12-20. `pnpm db:push` (17 migrations).
 3. DONE. `pnpm db:types`.
-4. Admin: Auth dashboard add user (signup disabled). `update public.profiles set role='admin' where id='<uid>';` (insert if missing).
+4. DONE (admin = project owner's account). Signup off on hosted via minimal-config push (only `auth.enable_signup` + `auth.email.enable_signup`; full `config push` would apply dev defaults). New admin: Auth admin API or dashboard add user, `update public.profiles set role='admin' where id='<uid>';` (insert if missing).
 5. DONE (16 files). Images: `SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SECRET_KEY=sb_secret_... pnpm media:import`.
 6. Auth URL config: site URL + redirect `https://<vercel-domain>/admin/**`.
 7. DONE. Functions: `pnpm exec supabase functions deploy book calendar-connect calendar-oauth-callback calendar-renew calendar-webhook sync-inbound sync-outbound --use-api` (no Docker). `config.toml` gives each `verify_jwt=false` + shared `import_map` (test: `scripts/functions-config.test.mjs`). Google functions exit at boot until Google secrets set.
