@@ -123,6 +123,7 @@ const INPUT_TYPE = {
   email: 'email',
   url: 'url',
   number: 'number',
+  coordinate: 'number',
   money: 'number',
   datetime: 'datetime-local',
   date: 'date',
@@ -178,7 +179,7 @@ export function FieldInput(props: FieldInputProps) {
       ) : (
         <Input
           type={field.kind in INPUT_TYPE ? INPUT_TYPE[field.kind as keyof typeof INPUT_TYPE] : 'text'}
-          step={field.kind === 'money' ? '0.01' : undefined}
+          step={field.kind === 'money' ? '0.01' : field.kind === 'coordinate' ? 'any' : undefined}
           min={field.kind === 'number' || field.kind === 'money' ? 0 : undefined}
           value={text}
           onChange={(e) => onChange(e.target.value)}

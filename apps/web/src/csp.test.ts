@@ -60,6 +60,10 @@ describe('content security policy', () => {
     expect(directive('frame-src')).toContain('https://challenges.cloudflare.com');
   });
 
+  it('allows the OpenStreetMap embed on the contact page', () => {
+    expect(directive('frame-src')).toContain('https://www.openstreetmap.org');
+  });
+
   it('allows only this project\'s Supabase host (API, realtime, Storage images), no wildcard', () => {
     expect(directive('connect-src')).toContain(`https://${SUPABASE_HOST}`);
     expect(directive('connect-src')).toContain(`wss://${SUPABASE_HOST}`);

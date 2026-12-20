@@ -1,16 +1,23 @@
 import { useSiteContent } from '@/api/content';
-import { useLocalize } from '@/lib/i18n/useLang';
+import { useLangPath, useLocalize } from '@/lib/i18n/useLang';
 
 export interface NavItem {
   slug: string;
   label: string;
+  to: string;
+  /** Home matches only its exact path, not every page under it. */
+  end: boolean;
 }
 
-/** Nav from `pages.show_in_nav` (admin toggles), in page order. Home = logo. Writings hidden until a post exists. */
+/** Nav from `pages.show_in_nav` (admin toggles), in page order, Home included (old-site nav). */
 export function useNavItems(): NavItem[] {
-  const { pages, posts } = useSiteContent();
+  const { pages } = useSiteContent();
   const l = useLocalize();
+  const path = useLangPath();
   return pages
-    .filter((p) => p.showInNav && p.slug !== 'home' && (p.slug !== 'writings' || posts.length > 0))
-    .map((p) => ({ slug: p.slug, label: l(p.navLabel) }));
+    .filter((p) => p.showInNav)
+    .map((p) => {
+      const home = p.slug === 'home';
+      return { slug: p.slug, label: l(p.navLabel), to: path(home ? '' : p.slug), end: home };
+    });
 }

@@ -40,15 +40,10 @@
 .footer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   gap: var(--mds-space-2);
   margin-block-start: auto;
   padding-block-start: var(--mds-space-3);
   font-size: var(--mds-text-sm);
-}
-
-.meta {
-  color: var(--mds-text-muted);
 }
 
 .more {

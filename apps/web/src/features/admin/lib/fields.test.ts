@@ -21,6 +21,13 @@ describe('toForm / fromForm', () => {
     expect(fromForm(f('localizedRich'), { en: '<p>Hi</p>', es: '<p></p>' })).toEqual({ en: '<p>Hi</p>' });
   });
 
+  it('coordinate: signed decimal degrees, blank = null', () => {
+    expect(toForm(f('coordinate'), -93.2840381)).toBe('-93.2840381');
+    expect(toForm(f('coordinate'), null)).toBe('');
+    expect(fromForm(f('coordinate'), ' 44.9664269 ')).toBe(44.9664269);
+    expect(fromForm(f('coordinate'), '')).toBeNull();
+  });
+
   it('time: drops seconds, blank = null', () => {
     expect(toForm(f('time'), '10:00:00')).toBe('10:00');
     expect(toForm(f('time'), null)).toBe('');

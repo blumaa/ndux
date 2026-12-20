@@ -29,7 +29,7 @@ export function SiteHeader({ langToggle }: SiteHeaderProps) {
     <ul className={variant === 'bar' ? styles.barLinks : styles.drawerLinks}>
       {items.map((item) => (
         <li key={item.slug}>
-          <NavLink to={`/${lang}/${item.slug}`} className={({ isActive }) => (isActive ? `${styles.link} ${styles.active}` : styles.link)}>
+          <NavLink to={item.to} end={item.end} className={({ isActive }) => (isActive ? `${styles.link} ${styles.active}` : styles.link)}>
             {item.label}
           </NavLink>
         </li>

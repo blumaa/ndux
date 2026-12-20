@@ -6,7 +6,7 @@
 - Query errors: `QueryCache.onError` logs to console only. No toast/report.
 - Fonts ship cyrillic/vietnamese subsets (build size only). Trim to latin + latin-ext if desired.
 - `check-i18n` literal-label check not ported; parity only.
-- Admin locale strings ship in public entry (~6.8 KB gz). Split namespace. Budget 173.5/175.
+- Admin locale strings ship in public entry (~6.8 KB gz). Split namespace. Budget 174.2/175.
 - MDS single module counts fully toward budget. Watch on new components.
 - Sitemap: posts not included (needs edge function or build step).
 

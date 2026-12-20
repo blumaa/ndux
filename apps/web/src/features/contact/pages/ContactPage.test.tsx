@@ -18,6 +18,23 @@ describe('ContactPage', () => {
     expect(screen.getByText(/Street parking/)).toBeInTheDocument();
   });
 
+  it('shows the studio on a map', () => {
+    renderWithContent(<ContactPage />);
+    const map = screen.getByTitle(/Map: 314 Clifton Avenue/);
+    expect(map.getAttribute('src')).toMatch(/^https:\/\/www\.openstreetmap\.org\/export\/embed\.html\?bbox=.*&marker=44\.9664269%2C-93\.2840381/);
+    expect(screen.getByRole('link', { name: /View larger map/ })).toHaveAttribute(
+      'href',
+      'https://www.openstreetmap.org/?mlat=44.9664269&mlon=-93.2840381#map=17/44.9664269/-93.2840381',
+    );
+  });
+
+  it('puts the page notes above the form, as on the old site', () => {
+    renderWithContent(<ContactPage />);
+    const note = screen.getByText(/contact me using the form below/);
+    const form = screen.getByRole('button', { name: 'Send message' });
+    expect(note.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('validates before sending', async () => {
     const fetchMock = stubRpc(new Response('null'));
     renderWithContent(<ContactPage />);

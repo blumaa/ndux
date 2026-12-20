@@ -44,12 +44,17 @@ All 11 steps DONE locally (2026-12-20). Supabase push + deploy pending (user, se
 - D24 CSP: no inline `<style>` (Vite minifies it, hash drifts); background set via CSSOM in hashed pre-paint script. Tiptap `injectCSS: false` + ProseMirror CSS files. Supabase host pinned to project ref `grrbhmaqpkdmxifrhqcf` (test constant `SUPABASE_HOST`).
 - D25 Root route `HydrateFallback: () => null`; loader-only routes get `element: null` (silences RR warnings).
 - D26 Storage auth: `sb_secret_` key = `apikey` header only; legacy JWT = `apikey` + Bearer.
+- D27 Faithful restore (owner, 2026-12-20): match old site. Nav lists Home + Writings (always). Home: reviews CTA + 3 link rows. Services: no per-service price/duration badges; one price list after "Pricing info" text, tips after. All classes active. Credential titles link out (`credentials.url`). Contact: notes above form. Booking step still shows duration + price.
+- D28 Map: OpenStreetMap embed iframe (free, no key), pin from `site_settings.map_lat/map_lng` (admin `coordinate` field; blank = no map). CSP `frame-src` adds `https://www.openstreetmap.org`.
+- D29 Desktop nav from 1280px (8 pages, one line, EN + ES); drawer below.
 
 ## Open questions (Nicole)
 - Which calendar app (Google, Apple, Outlook)? Decides sync adapter.
 - Old Espanol page email `triplehearthealing@gmail.com`: whose? Not seeded.
 - Postal code 55403 (contact page) vs 55407 (old footer). Seeded 55403.
-- Mind-Body Skills Group class: ongoing? Seeded inactive (2023 dates).
+- Mind-Body Skills Group class (2023 dates) + Ancestors course: shown again (faithful restore). Still running?
+- Old site map pinned old Bloomington address. New pin = 314 Clifton Ave. Fresha listings disagree (4570 W 77th; 39th & 12th Ave S).
+- Typos silently fixed in seed. OK?
 - Review Spanish translations.
 - Hours + prices seeded as placeholders. Confirm real ones.
 - Holidays: Dec 25 currently bookable. Set date overrides.

@@ -1,5 +1,5 @@
 import { screen, within } from '@testing-library/react';
-import { renderWithContent } from '@/test-utils/content';
+import { fixtureContent, renderWithContent } from '@/test-utils/content';
 import { HomePage } from './HomePage';
 
 describe('HomePage', () => {
@@ -13,6 +13,17 @@ describe('HomePage', () => {
       '/en/services#whole-being-massage',
     );
     expect(within(services).queryByText('Reiki')).not.toBeInTheDocument();
+    expect(within(services).queryByText(/\$\d/)).not.toBeInTheDocument();
+  });
+
+  it('links to client reviews and the old page shortcuts', () => {
+    const content = fixtureContent();
+    renderWithContent(<HomePage />, { content });
+    expect(screen.getByRole('link', { name: /See client reviews/ })).toHaveAttribute('href', content.settings.reviewsUrl);
+    const more = screen.getByRole('navigation', { name: 'More about Wild Crocus' });
+    expect(within(more).getByRole('link', { name: /Contact Information/ })).toHaveAttribute('href', '/en/contact');
+    expect(within(more).getByRole('link', { name: /Description of Services and Pricing/ })).toHaveAttribute('href', '/en/services');
+    expect(within(more).getByRole('link', { name: /The Therapist/ })).toHaveAttribute('href', '/en/about');
   });
 
   it('shows testimonials and the studio address', () => {

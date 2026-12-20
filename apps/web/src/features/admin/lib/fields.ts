@@ -34,6 +34,7 @@ export function toForm(field: FieldDef, value: unknown): FormValue {
     case 'boolean':
       return value === true;
     case 'number':
+    case 'coordinate':
       return typeof value === 'number' ? String(value) : '';
     case 'money':
       return typeof value === 'number' ? (value / 100).toFixed(2) : '';
@@ -58,7 +59,8 @@ export function fromForm(field: FieldDef, value: FormValue): unknown {
   switch (field.kind) {
     case 'boolean':
       return value === true;
-    case 'number': {
+    case 'number':
+    case 'coordinate': {
       const s = String(value).trim();
       return s === '' ? null : Number(s);
     }

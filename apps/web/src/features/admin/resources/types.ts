@@ -9,6 +9,8 @@ export type FieldKind =
   | 'url'
   | 'slug'
   | 'number'
+  /** Signed decimal degrees (map pin). */
+  | 'coordinate'
   | 'money'
   | 'boolean'
   | 'image'

@@ -9,13 +9,14 @@ import { SectionTitle } from '@/components/SectionTitle/SectionTitle';
 import { ServiceCard } from '@/components/ServiceCard/ServiceCard';
 import { TestimonialList } from '@/components/TestimonialList/TestimonialList';
 import { useLangPath } from '@/lib/i18n/useLang';
+import { HomeShortcuts } from '../components/HomeShortcuts/HomeShortcuts';
 import { VisitBlock } from '../components/VisitBlock/VisitBlock';
 import styles from './HomePage.module.css';
 
 export function HomePage() {
   const { t } = useTranslation();
   const path = useLangPath();
-  const { services, testimonials } = useSiteContent();
+  const { services, testimonials, settings } = useSiteContent();
   const sections = usePageSections('home');
   const featured = services.filter((s) => s.featured);
 
@@ -25,13 +26,16 @@ export function HomePage() {
         <ButtonLink to={path('book')} variant="primary" shape="pill" size="lg">
           {t('home.ctaBook')}
         </ButtonLink>
-        <ButtonLink to={path('services')} variant="secondary" shape="pill" size="lg">
-          {t('home.ctaServices')}
-        </ButtonLink>
+        {settings.reviewsUrl && (
+          <ButtonLink href={settings.reviewsUrl} external variant="secondary" shape="pill" size="lg">
+            {t('home.ctaReviews')} <Icon name="external-link" label={t('common.opensNewTab')} />
+          </ButtonLink>
+        )}
       </PageIntro>
 
       <PageShell>
         <ContentSections sections={sections} />
+        <HomeShortcuts />
       </PageShell>
 
       {featured.length > 0 && (

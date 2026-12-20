@@ -62,8 +62,9 @@
 
 .link {
   display: block;
-  padding: var(--mds-space-2) var(--mds-space-3);
+  padding: var(--mds-space-2) var(--mds-space-2);
   border-radius: var(--mds-radius-pill);
+  white-space: nowrap;
   color: var(--mds-text-primary);
   font-weight: var(--mds-weight-medium);
   text-decoration: none;
@@ -107,7 +108,8 @@
   }
 }
 
-@media (width >= 1024px) {
+/* Eight nav pages (old-site nav incl. Home + Writings) fit one line only from here; drawer below. */
+@media (width >= 1280px) {
   .desktopNav {
     display: block;
   }

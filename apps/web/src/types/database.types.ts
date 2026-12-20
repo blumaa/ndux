@@ -327,6 +327,7 @@ export type Database = {
           sort: number
           title: NonNullable<Json>
           updated_at: string
+          url: string
         }
         ComputedFields: never
         Insert: {
@@ -335,6 +336,7 @@ export type Database = {
           sort?: number
           title: NonNullable<Json>
           updated_at?: string
+          url?: string
         }
         Update: {
           id?: string
@@ -342,6 +344,7 @@ export type Database = {
           sort?: number
           title?: NonNullable<Json>
           updated_at?: string
+          url?: string
         }
         Relationships: []
       }
@@ -737,6 +740,8 @@ export type Database = {
           id: number
           language_note: Json | null
           logo_path: string
+          map_lat: number | null
+          map_lng: number | null
           parking_note: Json | null
           phone: string
           reviews_url: string
@@ -760,6 +765,8 @@ export type Database = {
           id?: number
           language_note?: Json | null
           logo_path?: string
+          map_lat?: number | null
+          map_lng?: number | null
           parking_note?: Json | null
           phone?: string
           reviews_url?: string
@@ -782,6 +789,8 @@ export type Database = {
           id?: number
           language_note?: Json | null
           logo_path?: string
+          map_lat?: number | null
+          map_lng?: number | null
           parking_note?: Json | null
           phone?: string
           reviews_url?: string

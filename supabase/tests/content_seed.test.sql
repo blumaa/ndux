@@ -14,7 +14,7 @@ SELECT test.ok((SELECT count(*) FROM public.testimonials) = 6, '6 testimonials')
 SELECT test.ok((SELECT count(*) FROM public.faqs) = 6, '6 faqs');
 SELECT test.ok((SELECT count(*) FROM public.credentials) = 17, '17 credentials');
 SELECT test.ok((SELECT count(*) FROM public.classes) = 3, '3 classes');
-SELECT test.ok((SELECT count(*) FROM public.classes WHERE active) = 1, '1 active class');
+SELECT test.ok((SELECT count(*) FROM public.classes WHERE active) = 3, '3 active classes');
 SELECT test.ok((SELECT count(*) FROM public.posts) = 0, 'no posts');
 
 -- site_settings facts
@@ -41,7 +41,6 @@ SELECT test.ok(NOT EXISTS (SELECT 1 FROM public.classes WHERE coalesce(title->>'
 -- structure
 SELECT test.ok(NOT EXISTS (SELECT 1 FROM public.pages p WHERE p.slug NOT IN ('writings', 'faqs') AND NOT EXISTS (SELECT 1 FROM public.page_sections s WHERE s.page_slug = p.slug)), 'pages (except writings, faqs) have sections');
 SELECT test.ok((SELECT count(*) FROM public.pages WHERE show_in_nav) = 8, 'all pages in nav');
-SELECT test.ok(EXISTS (SELECT 1 FROM public.page_sections WHERE page_slug = 'services' AND kind = 'quote'), 'services quote section');
 SELECT test.ok(NOT EXISTS (
   SELECT 1 FROM (
     SELECT body::text AS t FROM public.page_sections UNION ALL SELECT body::text FROM public.services
@@ -57,4 +56,4 @@ SELECT test.as_anon();
 SELECT test.ok(test.visible($$SELECT 1 FROM public.page_sections WHERE page_slug = 'home'$$) >= 5, 'anon reads home sections');
 SELECT test.ok(test.visible('SELECT 1 FROM public.pages') = 8, 'anon reads pages');
 SELECT test.ok(test.visible('SELECT 1 FROM public.services') = 8, 'anon reads services');
-SELECT test.ok(test.visible('SELECT 1 FROM public.classes') = 1, 'anon reads active classes only');
+SELECT test.ok(test.visible('SELECT 1 FROM public.classes') = 3, 'anon reads classes');

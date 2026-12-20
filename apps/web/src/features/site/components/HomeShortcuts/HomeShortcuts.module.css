@@ -1,0 +1,27 @@
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--mds-border-subtle);
+}
+
+.list li {
+  border-block-end: 1px solid var(--mds-border-subtle);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-2);
+  padding-block: var(--mds-space-4);
+  color: var(--mds-text-accent);
+  font-size: var(--mds-text-lg);
+  font-weight: var(--mds-weight-semibold);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

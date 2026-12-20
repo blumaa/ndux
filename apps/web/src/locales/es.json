@@ -38,11 +38,15 @@
   },
   "home": {
     "ctaBook": "Reservar una sesión",
-    "ctaServices": "Ver servicios",
+    "ctaReviews": "Ver opiniones de clientes",
     "servicesTitle": "Formas de trabajar juntos",
     "servicesMore": "Todos los servicios y precios",
     "visitTitle": "Visite el estudio",
-    "learnMore": "Más información"
+    "learnMore": "Más información",
+    "moreTitle": "Más sobre Wild Crocus",
+    "linkContact": "Información de contacto",
+    "linkServices": "Descripción de servicios y precios",
+    "linkAbout": "La terapeuta"
   },
   "testimonials": {
     "title": "Palabras de clientes"
@@ -58,7 +62,6 @@
     "admin": "Administración"
   },
   "services": {
-    "pricingTitle": "Precios",
     "bookThis": "Reservar este servicio",
     "minutes": "{{count}} min",
     "detailsTitle": "Servicios",
@@ -102,7 +105,9 @@
     "required": "Obligatorio",
     "invalidEmail": "Escriba un correo válido",
     "tooLong": "Demasiado largo",
-    "honeypot": "Sitio web"
+    "honeypot": "Sitio web",
+    "mapTitle": "Mapa: {{place}}",
+    "mapLarger": "Ver mapa más grande"
   },
   "admin": {
     "title": "Administración del sitio",
@@ -228,7 +233,12 @@
       "closes": "Cierra",
       "closedDay": "Cerrado todo el día",
       "day": "Fecha",
-      "overrideHint": "Déjelo vacío si cierra todo el día."
+      "overrideHint": "Déjelo vacío si cierra todo el día.",
+      "mapLat": "Latitud del marcador del mapa",
+      "mapLng": "Longitud del marcador del mapa",
+      "mapHint": "Grados decimales. Para encontrarlos, haga clic derecho en el lugar en openstreetmap.org (Mostrar dirección). Deje ambos en blanco para ocultar el mapa.",
+      "link": "Enlace",
+      "linkHint": "Dirección web opcional. El título se convierte en un enlace."
     },
     "error": {
       "required": "Obligatorio",

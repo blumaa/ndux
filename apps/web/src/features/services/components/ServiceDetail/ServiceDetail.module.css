@@ -34,21 +34,6 @@
   font-style: italic;
 }
 
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--mds-space-4);
-  margin: 0;
-  color: var(--mds-text-accent);
-  font-weight: var(--mds-weight-semibold);
-}
-
-.meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--mds-space-1);
-}
-
 .image {
   border-radius: var(--wc-petal-radius);
 }

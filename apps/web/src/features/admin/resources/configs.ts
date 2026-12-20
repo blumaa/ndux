@@ -24,6 +24,8 @@ export const settings: ResourceConfig = {
     { name: 'address_city', kind: 'text', label: 'admin.field.city' },
     { name: 'address_region', kind: 'text', label: 'admin.field.region' },
     { name: 'address_postal', kind: 'text', label: 'admin.field.postal' },
+    { name: 'map_lat', kind: 'coordinate', label: 'admin.field.mapLat', hint: 'admin.field.mapHint' },
+    { name: 'map_lng', kind: 'coordinate', label: 'admin.field.mapLng', hint: 'admin.field.mapHint' },
     { name: 'parking_note', kind: 'localizedLong', label: 'admin.field.parking' },
     { name: 'accessibility_note', kind: 'localizedLong', label: 'admin.field.accessibility' },
     { name: 'language_note', kind: 'localizedLong', label: 'admin.field.language' },
@@ -183,6 +185,7 @@ export const credentials: ResourceConfig = {
   fields: [
     { name: 'period', kind: 'text', label: 'admin.field.period' },
     { name: 'title', kind: 'localized', label: 'admin.field.title', required: true },
+    { name: 'url', kind: 'url', label: 'admin.field.link', hint: 'admin.field.linkHint' },
   ],
 };
 

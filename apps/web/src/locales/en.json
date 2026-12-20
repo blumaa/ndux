@@ -38,11 +38,15 @@
   },
   "home": {
     "ctaBook": "Book a session",
-    "ctaServices": "Explore services",
+    "ctaReviews": "See client reviews",
     "servicesTitle": "Ways we can work together",
     "servicesMore": "All services & pricing",
     "visitTitle": "Visit the studio",
-    "learnMore": "Learn more"
+    "learnMore": "Learn more",
+    "moreTitle": "More about Wild Crocus",
+    "linkContact": "Contact Information",
+    "linkServices": "Description of Services and Pricing",
+    "linkAbout": "The Therapist"
   },
   "testimonials": {
     "title": "Kind words from clients"
@@ -58,7 +62,6 @@
     "admin": "Admin"
   },
   "services": {
-    "pricingTitle": "Pricing",
     "bookThis": "Book this service",
     "minutes": "{{count}} min",
     "detailsTitle": "Services",
@@ -102,7 +105,9 @@
     "required": "Required",
     "invalidEmail": "Enter a valid email address",
     "tooLong": "Too long",
-    "honeypot": "Website"
+    "honeypot": "Website",
+    "mapTitle": "Map: {{place}}",
+    "mapLarger": "View larger map"
   },
   "admin": {
     "title": "Site admin",
@@ -228,7 +233,12 @@
       "closes": "Closes",
       "closedDay": "Closed all day",
       "day": "Date",
-      "overrideHint": "Leave empty when closed all day."
+      "overrideHint": "Leave empty when closed all day.",
+      "mapLat": "Map pin latitude",
+      "mapLng": "Map pin longitude",
+      "mapHint": "Decimal degrees. Find them by right-clicking the spot on openstreetmap.org (Show address). Leave both blank to hide the map.",
+      "link": "Link",
+      "linkHint": "Optional web address. The title becomes a link."
     },
     "error": {
       "required": "Required",

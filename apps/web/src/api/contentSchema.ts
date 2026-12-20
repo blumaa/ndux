@@ -27,6 +27,8 @@ const settings = z.pipe(
     credits: loc,
     footer_tagline: loc,
     timezone: z.string(),
+    map_lat: z.nullish(z.number()),
+    map_lng: z.nullish(z.number()),
   }),
   z.transform((s) => ({
     businessName: s.business_name,
@@ -49,6 +51,7 @@ const settings = z.pipe(
     credits: s.credits,
     footerTagline: s.footer_tagline,
     timezone: s.timezone,
+    map: s.map_lat != null && s.map_lng != null ? { lat: s.map_lat, lng: s.map_lng } : null,
   })),
 );
 
@@ -133,7 +136,7 @@ const priceItem = z.pipe(
 const benefitGroup = z.object({ id: z.string(), name: localized, items: z.array(localized) });
 const testimonial = z.object({ id: z.string(), quote: localized, author: z.string(), place: z.string() });
 const faq = z.object({ id: z.string(), question: localized, answer: localized });
-const credential = z.object({ id: z.string(), period: z.string(), title: localized });
+const credential = z.object({ id: z.string(), period: z.string(), title: localized, url: z.string() });
 const klass = z.object({ id: z.string(), title: localized, summary: loc, body: localized });
 const post = z.pipe(
   z.object({

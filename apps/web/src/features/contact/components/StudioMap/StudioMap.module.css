@@ -1,0 +1,22 @@
+.map {
+  display: grid;
+  gap: var(--mds-space-2);
+  margin: 0;
+}
+
+.frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--mds-border-subtle);
+  border-radius: var(--mds-radius-card);
+}
+
+.caption {
+  font-size: var(--mds-text-sm);
+}
+
+.caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-1);
+}

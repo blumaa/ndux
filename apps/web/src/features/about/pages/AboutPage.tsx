@@ -25,7 +25,15 @@ export function AboutPage() {
               {credentials.map((c) => (
                 <li key={c.id} className={styles.item}>
                   <span className={styles.period}>{c.period}</span>
-                  <span className={styles.title}>{l(c.title)}</span>
+                  <span className={styles.title}>
+                    {c.url ? (
+                      <a href={c.url} target="_blank" rel="noopener noreferrer">
+                        {l(c.title)}
+                      </a>
+                    ) : (
+                      l(c.title)
+                    )}
+                  </span>
                 </li>
               ))}
             </ol>
