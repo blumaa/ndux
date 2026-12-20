@@ -1,0 +1,24 @@
+.class {
+  display: grid;
+  gap: var(--mds-space-3);
+  padding: var(--mds-pad-card);
+  border-inline-start: var(--mds-space-1) solid var(--mds-highlight);
+  border-radius: var(--mds-radius-card);
+  background: var(--mds-surface-card);
+  box-shadow: var(--mds-elevation-card);
+}
+
+.title {
+  margin: 0;
+  color: var(--wc-brand-plum);
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-text-3xl);
+  font-weight: var(--mds-weight-semibold);
+  line-height: var(--mds-leading-tight);
+}
+
+.summary {
+  margin: 0;
+  color: var(--mds-text-accent);
+  font-weight: var(--mds-weight-semibold);
+}

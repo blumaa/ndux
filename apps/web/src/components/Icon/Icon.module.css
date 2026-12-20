@@ -1,0 +1,5 @@
+/* MDS span is the icon step (--mds-icon-*). Glyph fills it: moving the step moves the drawing. */
+.glyph {
+  width: 100%;
+  height: 100%;
+}

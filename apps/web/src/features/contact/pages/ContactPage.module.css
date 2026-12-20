@@ -1,0 +1,10 @@
+.cols {
+  display: grid;
+  gap: var(--mds-space-10);
+}
+
+@media (width >= 1024px) {
+  .cols {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}

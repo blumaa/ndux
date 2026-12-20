@@ -1,0 +1,31 @@
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--mds-surface-sunken);
+}
+
+.wide {
+  aspect-ratio: 16 / 9;
+}
+
+.landscape {
+  aspect-ratio: 4 / 3;
+}
+
+.square {
+  aspect-ratio: 1;
+}
+
+.portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.contain {
+  object-fit: contain;
+  background: transparent;
+}

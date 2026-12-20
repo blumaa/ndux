@@ -1,0 +1,54 @@
+{
+  "name": "wild-crocus",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wild Crocus Holistic Body Therapies: web app, gates, database.",
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @wildcrocus/web dev",
+    "dev:demo": "pnpm --filter @wildcrocus/web dev:demo",
+    "build": "pnpm --filter @wildcrocus/web build",
+    "build:demo": "pnpm --filter @wildcrocus/web build:demo",
+    "preview": "pnpm --filter @wildcrocus/web preview",
+    "typecheck": "pnpm --filter @wildcrocus/web typecheck",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:sql": "node scripts/db-test.mjs",
+    "demo:data": "node scripts/demo-data.mjs",
+    "media:import": "node scripts/import-images.mjs",
+    "db:push": "supabase db push --remote",
+    "db:types": "supabase gen types --lang typescript --remote --schema public > apps/web/src/types/database.types.ts",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:size": "node scripts/check-size.mjs",
+    "check:deterministic": "node scripts/check-deterministic.mjs",
+    "check:budget": "node scripts/check-budget.mjs",
+    "verify": "pnpm lint && pnpm audit --audit-level=high && pnpm check:tokens && pnpm check:size && pnpm check:deterministic && pnpm typecheck && pnpm test && pnpm test:sql && pnpm test:functions && pnpm build && pnpm check:budget",
+    "prepare": "git config core.hooksPath .githooks",
+    "test:functions": "deno task --config supabase/functions/deno.json verify"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.3.0",
+    "supabase": "3.7.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

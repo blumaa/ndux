@@ -1,0 +1,21 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-3);
+}
+
+.zone {
+  margin: 0;
+  color: var(--mds-text-secondary);
+  font-size: var(--mds-text-sm);
+}
+
+.banner {
+  margin: 0;
+  padding: var(--mds-space-3) var(--mds-space-4);
+  border: 1px solid var(--mds-status-danger);
+  border-radius: var(--mds-radius-card);
+  background: var(--mds-surface-card);
+}

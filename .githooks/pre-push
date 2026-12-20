@@ -1,0 +1,4 @@
+#!/bin/sh
+# Same gate as CI. Bypass only with intent: git push --no-verify.
+set -e
+pnpm verify

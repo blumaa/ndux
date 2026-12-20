@@ -1,0 +1,46 @@
+{
+  "name": "@wildcrocus/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dev:demo": "vite --mode demo",
+    "build:demo": "vite build --mode demo"
+  },
+  "dependencies": {
+    "@date-fns/tz": "1.5.0",
+    "@daypicker/react": "10.0.3",
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/nunito-sans": "^5.3.1",
+    "@fullcalendar/react": "7.2.0",
+    "@mond-design-system/react": "6.6.0",
+    "@mond-design-system/tokens": "4.3.1",
+    "@supabase/supabase-js": "^2.120.1",
+    "@tanstack/react-query": "^5.108.9",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "@vercel/analytics": "^2.0.1",
+    "dompurify": "^3.5.1",
+    "i18next": "^27.2.15",
+    "lucide-react": "^1.94.0",
+    "prosemirror-gapcursor": "^1.4.1",
+    "prosemirror-view": "^1.44.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.4",
+    "react-router": "^8.5.5",
+    "temporal-polyfill": "^1.0.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}

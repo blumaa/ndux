@@ -1,0 +1,24 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--mds-space-6);
+  background: var(--mds-surface-page);
+}
+
+.card {
+  display: grid;
+  gap: var(--mds-space-5);
+  width: 100%;
+  max-width: calc(var(--mds-space-12) * 8);
+  padding: var(--mds-pad-card);
+  border: 1px solid var(--mds-border-subtle);
+  border-radius: var(--mds-radius-card);
+  background: var(--mds-surface-card);
+  box-shadow: var(--mds-elevation-raised);
+}
+
+.error {
+  margin: 0;
+  color: var(--mds-status-danger);
+}

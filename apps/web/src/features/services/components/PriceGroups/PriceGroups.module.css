@@ -1,0 +1,58 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--wc-card-min)), 1fr));
+  gap: var(--mds-space-6);
+}
+
+.group {
+  display: grid;
+  align-content: start;
+  gap: var(--mds-space-4);
+  padding: var(--mds-pad-card);
+  border-radius: var(--mds-radius-card);
+  background: var(--mds-accent-soft);
+}
+
+.name {
+  margin: 0;
+  color: var(--wc-brand-plum);
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-text-2xl);
+  font-weight: var(--mds-weight-semibold);
+}
+
+.items {
+  display: grid;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--mds-space-4);
+  padding-block: var(--mds-space-3);
+  border-block-end: var(--mds-border-width) dashed var(--mds-border-strong);
+}
+
+.row:last-child {
+  border-block-end: 0;
+}
+
+.row dd {
+  margin: 0;
+  color: var(--wc-brand-plum);
+  font-weight: var(--mds-weight-bold);
+  white-space: nowrap;
+}
+
+.itemNote {
+  display: block;
+  color: var(--mds-text-muted);
+  font-size: var(--mds-text-sm);
+}
+
+.note {
+  margin: 0;
+  color: var(--mds-text-secondary);
+  font-size: var(--mds-text-sm);
+}

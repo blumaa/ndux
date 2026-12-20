@@ -1,0 +1,29 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main {
+  flex: 1;
+}
+
+.main:focus {
+  outline: none; /* focus target for skip link and route change, not an interactive control */
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: var(--mds-space-4);
+  inset-block-start: var(--mds-space-4);
+  z-index: 10;
+  padding: var(--mds-space-2) var(--mds-space-4);
+  border-radius: var(--mds-radius-control);
+  background: var(--mds-surface-card);
+  color: var(--mds-text-primary);
+  translate: 0 -200%;
+}
+
+.skip:focus-visible {
+  translate: 0;
+}

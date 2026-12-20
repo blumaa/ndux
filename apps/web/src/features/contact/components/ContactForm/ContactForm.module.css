@@ -1,0 +1,34 @@
+.panel {
+  padding: var(--mds-pad-card);
+  border-radius: var(--mds-radius-card);
+  background: var(--mds-surface-card);
+  box-shadow: var(--mds-elevation-raised);
+}
+
+.form {
+  display: grid;
+  gap: var(--mds-space-4);
+}
+
+/* Off-screen, not display:none: some bots skip hidden inputs. */
+.trap {
+  position: absolute;
+  inset-inline-start: -100vw;
+  width: var(--mds-space-1);
+  height: var(--mds-space-1);
+  overflow: hidden;
+}
+
+.sent {
+  margin: 0;
+  padding: var(--mds-space-4);
+  border-radius: var(--mds-radius-card);
+  background: var(--mds-status-success-soft);
+  color: var(--mds-text-primary);
+}
+
+.error {
+  margin: 0;
+  color: var(--mds-status-danger);
+  font-weight: var(--mds-weight-semibold);
+}

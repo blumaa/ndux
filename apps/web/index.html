@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fbf8f3" />
+    <meta name="color-scheme" content="light" />
+    <!--
+      Pre-paint: set <html lang> + paper background before first frame (no white flash).
+      Background via CSSOM, not an inline style tag: Vite minifies inline styles, so their CSP hash drifts.
+      Paper mirrors --wc-brand-cream.
+      Mirrors initialLang() in src/lib/i18n/config.ts: URL prefix, then stored choice, then browser.
+      CSP-hashed in vercel.json: any edit here changes the hash (csp.test.ts).
+    -->
+    <script>
+      (function () {
+        var langs = ['en', 'es'];
+        var seg = location.pathname.split('/')[1];
+        var lang = langs.indexOf(seg) > -1 ? seg : null;
+        if (!lang) {
+          try {
+            var stored = localStorage.getItem('wc-lang');
+            if (langs.indexOf(stored) > -1) lang = stored;
+          } catch (e) {}
+        }
+        if (!lang) {
+          var nav = (navigator.language || '').slice(0, 2).toLowerCase();
+          lang = langs.indexOf(nav) > -1 ? nav : 'en';
+        }
+        document.documentElement.lang = lang;
+        document.documentElement.style.background = '#fbf8f3';
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- data-static: crawler fallback; main.tsx drops these, React <Seo> owns them after boot. -->
+    <title data-static>Wild Crocus Holistic Body Therapies · Minneapolis</title>
+    <meta
+      data-static
+      name="description"
+      content="Shiatsu, massage, energy healing and mind-body coaching with Nicole Duxbury in Loring Park, Minneapolis. Sliding-scale pricing. Se habla español."
+    />
+    <!-- Social previews: link crawlers do not run JS, so these stay static and site-wide. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wild Crocus Holistic Body Therapies" />
+    <meta property="og:title" content="Wild Crocus Holistic Body Therapies" />
+    <meta
+      property="og:description"
+      content="Shiatsu, massage, energy healing and mind-body coaching in Minneapolis. Healthy body-mind, healthy communities."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>Wild Crocus Holistic Body Therapies, LLC</h1>
+      <p>Shiatsu, massage and energy healing with Nicole Duxbury.</p>
+      <p>314 Clifton Avenue, Suite 303, Minneapolis, MN 55403 · 612-710-8248 · nmduxbury@gmail.com</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

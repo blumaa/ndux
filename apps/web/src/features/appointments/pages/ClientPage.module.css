@@ -1,0 +1,21 @@
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-2) var(--mds-space-4);
+  margin: 0;
+}
+
+.note {
+  display: grid;
+  gap: var(--mds-space-3);
+}
+
+.section {
+  display: grid;
+  gap: var(--mds-space-3);
+}
+
+.error {
+  margin: 0;
+  color: var(--mds-status-danger);
+}

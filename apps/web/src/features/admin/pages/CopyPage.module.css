@@ -1,0 +1,42 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--mds-space-3);
+}
+
+.item {
+  padding: var(--mds-space-4);
+  border: 1px solid var(--mds-border-subtle);
+  border-radius: var(--mds-radius-card);
+  background: var(--mds-surface-card);
+}
+
+.form {
+  display: grid;
+  gap: var(--mds-space-3);
+  justify-items: start;
+}
+
+.key {
+  font-size: var(--mds-text-sm);
+  color: var(--mds-text-muted);
+}
+
+.cols {
+  display: grid;
+  gap: var(--mds-space-3);
+  width: 100%;
+}
+
+@media (width >= 1024px) {
+  .cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.error {
+  margin: 0;
+  color: var(--mds-status-danger);
+}

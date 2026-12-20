@@ -1,0 +1,130 @@
+/* Wild Crocus brand, as MDS reads it. Loads AFTER @mond-design-system/tokens.
+   Palette from the logo (Nell Pierce): crocus violet, deep plum, leaf green, saffron stamen, cream paper.
+   Brand owns 8 values; ramps mix from them. Below: MDS's semantic contract, all re-declared (brand.test.ts).
+   Light only: public marketing site. */
+
+:root {
+  color-scheme: light;
+
+  /* ── Brand ─────────────────────────────────────────────── */
+  --wc-brand-violet: #6e44a8; /* crocus petal, primary action */
+  --wc-brand-plum: #3e2463; /* petal shadow, headings */
+  --wc-brand-ink: #2e2638; /* body text, warm near-black */
+  --wc-brand-leaf: #4f6b22; /* stem + leaf */
+  --wc-brand-saffron: #e2a229; /* stamen, highlight fill only (fails as text) */
+  --wc-brand-lilac: #efe8f6; /* soft petal wash */
+  --wc-brand-cream: #fbf8f3; /* page */
+  --wc-brand-white: #ffffff; /* card */
+
+  /* Status: functional, not brand. Ochre + brick chosen to clear AA as text on cream. */
+  --wc-status-danger: #a8322a;
+  --wc-status-warning: #8a5d12;
+
+  /* ── Ramps ─────────────────────────────────────────────── */
+  --wc-paper-50: var(--wc-brand-white);
+  --wc-paper-100: var(--wc-brand-cream);
+  --wc-paper-200: color-mix(in oklab, var(--wc-brand-cream), var(--wc-brand-lilac) 55%);
+  --wc-paper-300: var(--wc-brand-lilac);
+  --wc-paper-400: color-mix(in oklab, var(--wc-brand-lilac), var(--wc-brand-violet) 22%);
+
+  --wc-ink-900: color-mix(in oklab, var(--wc-brand-ink), black 30%);
+  --wc-ink-800: var(--wc-brand-ink);
+  --wc-ink-600: color-mix(in oklab, var(--wc-brand-ink), var(--wc-brand-cream) 22%);
+  --wc-ink-500: color-mix(in oklab, var(--wc-brand-ink), var(--wc-brand-cream) 32%);
+  --wc-ink-400: color-mix(in oklab, var(--wc-brand-ink), var(--wc-brand-cream) 45%);
+
+  --wc-violet-700: var(--wc-brand-plum);
+  --wc-violet-600: color-mix(in oklab, var(--wc-brand-violet), var(--wc-brand-plum) 50%);
+  --wc-violet-500: var(--wc-brand-violet);
+
+  --wc-saffron-500: var(--wc-brand-saffron);
+  --wc-saffron-600: color-mix(in oklab, var(--wc-brand-saffron), black 10%);
+
+  /* ── MDS contract ──────────────────────────────────────── */
+
+  /* fonts: self-hosted via @fontsource-variable (main.tsx) */
+  --mds-font-display: 'Cormorant Garamond Variable', Georgia, 'Times New Roman', serif;
+  --mds-font-body: 'Nunito Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mds-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* text */
+  --mds-text-primary: var(--wc-ink-800);
+  --mds-text-secondary: var(--wc-ink-600);
+  --mds-text-muted: var(--wc-ink-500);
+  --mds-text-inverse: var(--wc-paper-50);
+  --mds-text-accent: var(--mds-accent);
+  --mds-text-on-media: var(--wc-paper-50); /* scrim dark always: no flip */
+
+  /* surfaces */
+  --mds-surface-page: var(--wc-paper-100);
+  --mds-surface-card: var(--wc-paper-50);
+  --mds-surface-raised: var(--wc-paper-50); /* separates by shadow */
+  --mds-surface-sunken: var(--wc-paper-200);
+  --mds-surface-inverse: var(--wc-violet-700);
+  --mds-surface-media: var(--wc-ink-900);
+  --mds-surface-selected: color-mix(in oklab, var(--mds-action-bg) 10%, var(--mds-surface-card));
+
+  /* borders + controls (control edge 3:1, WCAG 1.4.11) */
+  --mds-border-subtle: var(--wc-paper-300);
+  --mds-border-strong: var(--wc-paper-400);
+  --mds-control-border: var(--wc-ink-400);
+  --mds-button-border: var(--mds-control-border);
+  --mds-button-secondary-fg: var(--wc-violet-700);
+  --mds-control-knob: var(--wc-paper-50);
+
+  /* action: crocus violet, plum on hover */
+  --mds-action-bg: var(--wc-violet-500);
+  --mds-action-fg: var(--wc-paper-50);
+  --mds-action-bg-hover: var(--wc-violet-600);
+  --mds-action-bg-active: var(--wc-violet-700);
+  --mds-action-disabled-bg: var(--wc-paper-300);
+  --mds-action-disabled-fg: var(--wc-ink-500);
+
+  /* accent: leaf green, for links/secondary emphasis */
+  --mds-accent: var(--wc-brand-leaf);
+  --mds-accent-contrast: var(--wc-paper-50);
+  --mds-accent-hover: color-mix(in oklab, var(--mds-accent), black 16%);
+  --mds-accent-soft: color-mix(in oklab, var(--wc-brand-leaf) 12%, var(--wc-paper-50));
+
+  /* highlight: saffron stamen, dark ink on it */
+  --mds-highlight: var(--wc-saffron-500);
+  --mds-highlight-contrast: var(--wc-ink-800);
+  --mds-highlight-hover: var(--wc-saffron-600);
+  --mds-highlight-soft: color-mix(in oklab, var(--wc-brand-saffron) 18%, var(--wc-paper-50));
+
+  /* avatar tints: petal washes */
+  --mds-avatar-tone-1: var(--wc-paper-300);
+  --mds-avatar-tone-2: var(--mds-accent-soft);
+  --mds-avatar-tone-3: var(--mds-highlight-soft);
+  --mds-avatar-tone-4: var(--wc-paper-200);
+  --mds-avatar-tone-5: color-mix(in oklab, var(--wc-brand-violet) 16%, var(--wc-paper-50));
+
+  /* status */
+  --mds-status-danger: var(--wc-status-danger);
+  --mds-status-danger-contrast: var(--wc-paper-50);
+  --mds-status-danger-soft: color-mix(in oklab, var(--mds-status-danger) 12%, var(--mds-surface-card));
+  --mds-status-warning: var(--wc-status-warning);
+  --mds-status-warning-contrast: var(--wc-paper-50);
+  --mds-status-warning-soft: color-mix(in oklab, var(--mds-status-warning) 14%, var(--mds-surface-card));
+  --mds-status-success: var(--wc-brand-leaf);
+  --mds-status-success-contrast: var(--wc-paper-50);
+  --mds-status-success-soft: color-mix(in oklab, var(--mds-status-success) 12%, var(--mds-surface-card));
+
+  /* focus */
+  --mds-focus-ring-color: var(--wc-violet-500);
+
+  /* overlays */
+  --mds-scrim: color-mix(in oklab, var(--wc-brand-plum) 55%, transparent);
+  --mds-overlay: color-mix(in oklab, var(--wc-brand-plum) 45%, transparent);
+  --mds-scrim-strong: color-mix(in oklab, black 94%, transparent);
+  --mds-on-media-dim: color-mix(in oklab, var(--wc-paper-50) 62%, transparent);
+
+  /* controls on photos: saffron ring is findable on dark images */
+  --mds-on-media-border: color-mix(in oklab, var(--wc-paper-50) 60%, transparent);
+  --mds-on-media-focus-ring: var(--wc-saffron-500);
+  --mds-on-media-surface-hover: color-mix(in oklab, var(--wc-paper-50) 16%, transparent);
+  --mds-on-media-surface-active: color-mix(in oklab, var(--wc-paper-50) 28%, transparent);
+
+  /* shadow tint (plum), space-separated for MDS elevation alpha */
+  --mds-shadow-rgb: 62 36 99;
+}

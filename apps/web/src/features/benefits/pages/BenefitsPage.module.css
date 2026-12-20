@@ -1,0 +1,39 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--wc-card-min)), 1fr));
+  gap: var(--mds-space-6);
+}
+
+.group {
+  padding: var(--mds-pad-card);
+  border-radius: var(--mds-radius-card);
+  background: var(--mds-surface-card);
+  box-shadow: var(--mds-elevation-card);
+}
+
+.name {
+  margin: 0 0 var(--mds-space-4);
+  color: var(--wc-brand-plum);
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-text-2xl);
+  font-weight: var(--mds-weight-semibold);
+}
+
+.items {
+  display: grid;
+  gap: var(--mds-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.items li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-2);
+}
+
+.items li > :first-child {
+  flex: none;
+  color: var(--mds-accent);
+}

@@ -1,0 +1,33 @@
+.visit {
+  display: grid;
+  gap: var(--mds-space-4);
+  max-width: var(--wc-page-max);
+  margin-inline: auto;
+  padding: var(--mds-space-12) var(--mds-pad-page-x);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--wc-card-min)), 1fr));
+  gap: var(--mds-space-6);
+}
+
+.address {
+  display: flex;
+  gap: var(--mds-space-2);
+  color: var(--wc-brand-plum);
+  font-size: var(--mds-text-lg);
+  font-style: normal;
+  font-weight: var(--mds-weight-semibold);
+}
+
+.note {
+  margin: 0;
+  color: var(--mds-text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-3);
+}

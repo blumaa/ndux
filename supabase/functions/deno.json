@@ -1,0 +1,15 @@
+{
+  "imports": {
+    "@std/assert": "jsr:@std/assert@1",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2.112.4",
+    "@supabase/supabase-js/cors": "npm:@supabase/supabase-js@2.112.4/cors"
+  },
+  "tasks": {
+    "test": "deno test",
+    "check": "deno check */index.ts",
+    "verify": "deno fmt --check && deno lint && deno check */index.ts && deno test"
+  },
+  "compilerOptions": { "strict": true },
+  "fmt": { "lineWidth": 120 },
+  "lint": { "rules": { "tags": ["recommended"] } }
+}

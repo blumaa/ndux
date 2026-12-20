@@ -1,0 +1,23 @@
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: var(--wc-header-h);
+}
+
+body {
+  margin: 0;
+  background: var(--mds-surface-page);
+  color: var(--mds-text-primary);
+  font-family: var(--mds-font-body);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

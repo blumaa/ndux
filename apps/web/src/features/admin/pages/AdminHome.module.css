@@ -1,0 +1,41 @@
+.notice {
+  margin: 0;
+  padding: var(--mds-space-3) var(--mds-space-4);
+  border-radius: var(--mds-radius-card);
+  background: var(--mds-accent-soft);
+}
+
+.group {
+  display: grid;
+  gap: var(--mds-space-3);
+}
+
+.grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--mds-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--mds-space-12) * 4), 1fr));
+}
+
+.card {
+  display: block;
+  padding: var(--mds-pad-card);
+  border: 1px solid var(--mds-border-subtle);
+  border-radius: var(--mds-radius-card);
+  background: var(--mds-surface-card);
+  color: var(--mds-text-primary);
+  font-weight: var(--mds-weight-medium);
+  text-decoration: none;
+}
+
+.card:hover {
+  border-color: var(--mds-text-accent);
+}
+
+.card:focus-visible {
+  border-color: var(--mds-focus-ring-color);
+  box-shadow: 0 0 0 1px var(--mds-focus-ring-color);
+  outline: none;
+}

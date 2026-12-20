@@ -1,0 +1,60 @@
+/* FullCalendar classic theme, palette mapped to brand roles (stock palette.css not loaded). */
+.scope {
+  --fc-classic-button: var(--mds-surface-card);
+  --fc-classic-button-border: var(--mds-border-strong);
+  --fc-classic-button-strong: var(--mds-action-bg);
+  --fc-classic-button-strong-border: var(--mds-action-bg);
+  --fc-classic-button-outline: var(--mds-accent-soft);
+  --fc-classic-button-foreground: var(--mds-text-primary);
+  --fc-classic-primary: var(--mds-action-bg);
+  --fc-classic-primary-foreground: var(--mds-action-fg);
+  --fc-classic-event: var(--wc-violet-600);
+  --fc-classic-event-contrast: var(--wc-brand-white);
+  --fc-classic-background-event: var(--wc-ink-500);
+  --fc-classic-background-event-opacity: 18%;
+  --fc-classic-background-event-foreground-opacity: 70%;
+  --fc-classic-highlight: var(--mds-accent-soft);
+  --fc-classic-today: color-mix(in oklab, var(--wc-brand-saffron) 12%, transparent);
+  --fc-classic-now: var(--mds-status-danger);
+  --fc-classic-background: var(--mds-surface-card);
+  --fc-classic-faint: color-mix(in oklab, var(--wc-brand-ink) 4%, transparent);
+  --fc-classic-muted: color-mix(in oklab, var(--wc-brand-ink) 8%, transparent);
+  --fc-classic-strong: color-mix(in oklab, var(--wc-brand-ink) 14%, transparent);
+  --fc-classic-foreground: var(--mds-text-primary);
+  --fc-classic-faint-foreground: var(--mds-text-muted);
+  --fc-classic-muted-foreground: var(--mds-text-secondary);
+  --fc-classic-border: var(--mds-border-subtle);
+  --fc-classic-strong-border: var(--mds-border-strong);
+
+  font-family: var(--mds-font-body);
+}
+
+/* Event states. Theme reads --fc-classic-event on the event element. */
+.confirmed {
+  --fc-classic-event: var(--wc-violet-600);
+  --fc-classic-event-contrast: var(--wc-brand-white);
+}
+
+.completed {
+  --fc-classic-event: var(--wc-brand-leaf);
+  --fc-classic-event-contrast: var(--wc-brand-white);
+}
+
+.no_show,
+.cancelled {
+  --fc-classic-event: var(--wc-saffron-500);
+  --fc-classic-event-contrast: var(--wc-brand-ink);
+}
+
+.review {
+  box-shadow: 0 0 0 1px var(--mds-surface-card), 0 0 0 1px var(--mds-status-danger) inset;
+}
+
+.block {
+  --fc-classic-event: var(--wc-ink-500);
+  --fc-classic-event-contrast: var(--wc-brand-white);
+}
+
+.busy {
+  --fc-classic-background-event: var(--wc-ink-500);
+}

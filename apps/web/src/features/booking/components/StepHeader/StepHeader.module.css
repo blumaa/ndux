@@ -1,0 +1,26 @@
+.header {
+  display: grid;
+  justify-items: start;
+  gap: var(--mds-space-1);
+  margin-block-end: var(--mds-space-5);
+}
+
+.count {
+  margin: 0;
+  color: var(--mds-text-accent);
+  font-size: var(--mds-text-xs);
+  font-weight: var(--mds-weight-semibold);
+  letter-spacing: var(--mds-tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-text-2xl);
+  line-height: var(--mds-leading-tight);
+}
+
+.title:focus {
+  outline: none;
+}

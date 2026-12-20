@@ -1,0 +1,19 @@
+/* Lengths the site composes itself. MDS owns spacing/radius/control steps; these are page compositions only. */
+
+:root {
+  --wc-prose-max: 38rem; /* reading measure, ~70ch in body type */
+  --wc-page-max: 72rem; /* widest content column */
+  --wc-header-h: 72px;
+  --wc-header-blur: 8px; /* frosted sticky header */
+  --wc-logo-header: 56px;
+  --wc-logo-hero: 280px;
+  --wc-hero-min-h: 320px;
+  --wc-card-min: 17rem; /* auto-fill grid track for cards */
+  --wc-underline-offset: 0.18em;
+  --wc-thumb: 96px; /* small list image */
+  --wc-hero-img: 28rem; /* hero photo max width */
+  --wc-petal-radius: 48% 52% 46% 54% / 56% 48% 52% 44%; /* soft organic frame, echoes the crocus petals */
+  --wc-footer-col: 12rem;
+  --wc-footer-logo: 96px;
+  --wc-service-img: 20rem;
+}

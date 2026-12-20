@@ -1,0 +1,61 @@
+.flow {
+  display: grid;
+  gap: var(--mds-space-8);
+}
+
+.text {
+  display: grid;
+  gap: var(--mds-space-4);
+}
+
+.heading {
+  color: var(--wc-brand-plum);
+  font-family: var(--mds-font-display);
+}
+
+.image {
+  max-width: var(--wc-prose-max);
+  border-radius: var(--mds-radius-media);
+}
+
+.note {
+  display: grid;
+  gap: var(--mds-space-3);
+  max-width: var(--wc-prose-max);
+  padding: var(--mds-space-5) var(--mds-space-6);
+  border-inline-start: var(--mds-border-emphasis) solid var(--mds-accent);
+  border-radius: var(--mds-radius-card);
+  background: var(--mds-accent-soft);
+}
+
+.note > :last-child {
+  font-size: var(--mds-text-base);
+}
+
+.quote {
+  margin: 0;
+  max-width: var(--wc-prose-max);
+  padding: var(--mds-space-6);
+  border-radius: var(--mds-radius-card);
+  background: var(--mds-surface-card);
+  box-shadow: var(--mds-elevation-card);
+}
+
+.quote blockquote {
+  margin: 0;
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-text-2xl);
+  font-style: italic;
+  color: var(--wc-brand-plum);
+}
+
+.quote blockquote > * {
+  font-size: inherit;
+  color: inherit;
+}
+
+.quote figcaption {
+  margin-block-start: var(--mds-space-3);
+  color: var(--mds-text-muted);
+  font-size: var(--mds-text-sm);
+}

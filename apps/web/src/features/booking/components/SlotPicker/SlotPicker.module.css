@@ -1,0 +1,206 @@
+.picker {
+  display: grid;
+  gap: var(--mds-space-3);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-3);
+}
+
+.zone,
+.note {
+  margin: 0;
+  color: var(--mds-text-secondary);
+  font-size: var(--mds-text-sm);
+}
+
+.error {
+  margin: 0;
+  color: var(--mds-status-danger);
+  font-weight: var(--mds-weight-semibold);
+}
+
+.layout {
+  display: grid;
+  gap: var(--mds-space-6);
+  align-items: start;
+}
+
+@media (width >= 1024px) {
+  .layout {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+/* react-day-picker: brand via its own custom properties, scoped to our class. */
+.month {
+  --rdp-accent-color: var(--mds-action-bg);
+  --rdp-accent-background-color: var(--mds-accent-soft);
+  --rdp-day-height: var(--mds-tap-min);
+  --rdp-day-width: var(--mds-tap-min);
+  --rdp-day_button-height: var(--mds-tap-min);
+  --rdp-day_button-width: var(--mds-tap-min);
+  --rdp-day_button-border-radius: var(--mds-radius-pill);
+  --rdp-selected-border: var(--mds-border-width) solid var(--mds-action-bg);
+  --rdp-disabled-opacity: 0.4;
+  --rdp-today-color: var(--mds-text-accent);
+  --rdp-nav_button-height: var(--mds-tap-min);
+  --rdp-nav_button-width: var(--mds-tap-min);
+
+  justify-self: center;
+  font-family: var(--mds-font-body);
+  color: var(--mds-text-primary);
+}
+
+.month :global(.rdp-caption_label) {
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-text-lg);
+}
+
+.month :global(.rdp-selected .rdp-day_button) {
+  background: var(--mds-action-bg);
+  color: var(--mds-action-fg);
+}
+
+.month :global(.rdp-day_button:focus-visible) {
+  outline: var(--mds-focus-width) solid var(--mds-focus-ring-color);
+  outline-offset: var(--mds-focus-offset);
+}
+
+.open {
+  font-weight: var(--mds-weight-semibold);
+}
+
+.open:not(:global(.rdp-selected)) :global(.rdp-day_button) {
+  background: var(--mds-accent-soft);
+}
+
+.week {
+  display: grid;
+  gap: var(--mds-space-2);
+}
+
+.weekNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-2);
+}
+
+.weekLabel {
+  margin: 0;
+  font-weight: var(--mds-weight-semibold);
+}
+
+.weekDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--mds-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weekDay {
+  display: grid;
+  justify-items: center;
+  gap: var(--mds-space-1);
+  width: 100%;
+  min-height: var(--mds-tap-min);
+  padding: var(--mds-space-2) var(--mds-space-1);
+  border: var(--mds-border-width) solid var(--mds-border-subtle);
+  border-radius: var(--mds-radius-control);
+  background: var(--mds-surface-card);
+  color: var(--mds-text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: var(--mds-transition-control);
+}
+
+.weekDay:hover:not(:disabled) {
+  border-color: var(--mds-border-strong);
+}
+
+.weekDay[aria-pressed='true'] {
+  border-color: var(--mds-action-bg);
+  background: var(--mds-action-bg);
+  color: var(--mds-action-fg);
+}
+
+.weekDay:disabled {
+  background: var(--mds-surface-sunken);
+  color: var(--mds-text-muted);
+  cursor: not-allowed;
+}
+
+.weekDay:focus-visible,
+.slot:focus-visible {
+  outline: var(--mds-focus-width) solid var(--mds-focus-ring-color);
+  outline-offset: var(--mds-focus-offset);
+}
+
+.weekDayName,
+.weekDayCount {
+  font-size: var(--mds-text-xs);
+}
+
+.weekDayNum {
+  font-size: var(--mds-text-lg);
+  font-weight: var(--mds-weight-semibold);
+}
+
+.times {
+  min-width: 0;
+}
+
+.timesTitle {
+  margin: 0 0 var(--mds-space-3);
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-text-lg);
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--mds-space-12) * 2), 1fr));
+  gap: var(--mds-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  width: 100%;
+  min-height: var(--mds-tap-min);
+  padding: var(--mds-space-2);
+  border: var(--mds-border-width) solid var(--mds-border-strong);
+  border-radius: var(--mds-radius-pill);
+  background: var(--mds-surface-card);
+  color: var(--mds-text-primary);
+  font: inherit;
+  font-weight: var(--mds-weight-medium);
+  cursor: pointer;
+  transition: var(--mds-transition-control);
+}
+
+.slot:hover {
+  border-color: var(--mds-action-bg);
+}
+
+.slot[aria-pressed='true'] {
+  border-color: var(--mds-action-bg);
+  background: var(--mds-action-bg);
+  color: var(--mds-action-fg);
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

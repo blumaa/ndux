@@ -1,0 +1,118 @@
+.bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--mds-z-header);
+  background: color-mix(in oklab, var(--mds-surface-page) 92%, transparent);
+  backdrop-filter: blur(var(--wc-header-blur));
+  border-block-end: 1px solid var(--mds-border-subtle);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-4);
+  max-width: var(--wc-page-max);
+  min-height: var(--wc-header-h);
+  margin-inline: auto;
+  padding-inline: var(--mds-pad-page-x);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-2);
+  color: var(--wc-brand-plum);
+  text-decoration: none;
+}
+
+.logo img {
+  height: var(--wc-logo-header);
+  width: auto;
+  mix-blend-mode: multiply; /* logo art sits on white; multiply drops the white onto cream paper */
+}
+
+.wordmark {
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-text-xl);
+  font-weight: var(--mds-weight-semibold);
+  white-space: nowrap;
+}
+
+.desktopNav {
+  display: none;
+}
+
+.barLinks,
+.drawerLinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barLinks {
+  display: flex;
+  gap: var(--mds-space-1);
+}
+
+.drawerLinks {
+  display: grid;
+  gap: var(--mds-space-1);
+}
+
+.link {
+  display: block;
+  padding: var(--mds-space-2) var(--mds-space-3);
+  border-radius: var(--mds-radius-pill);
+  color: var(--mds-text-primary);
+  font-weight: var(--mds-weight-medium);
+  text-decoration: none;
+  transition: var(--mds-transition-control);
+}
+
+.link:hover {
+  background: var(--mds-surface-sunken);
+  color: var(--wc-brand-plum);
+}
+
+.active {
+  color: var(--wc-brand-plum);
+  background: var(--wc-brand-lilac);
+}
+
+.drawerLinks .link {
+  padding: var(--mds-space-3) var(--mds-space-4);
+  font-size: var(--mds-text-lg);
+}
+
+.drawerFoot {
+  margin-block-start: var(--mds-space-6);
+  padding-block-start: var(--mds-space-4);
+  border-block-start: 1px solid var(--mds-border-subtle);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-3);
+}
+
+.lang {
+  display: none;
+}
+
+@media (width >= 600px) {
+  .lang {
+    display: inline-flex;
+  }
+}
+
+@media (width >= 1024px) {
+  .desktopNav {
+    display: block;
+  }
+
+  .menuButton {
+    display: none;
+  }
+}

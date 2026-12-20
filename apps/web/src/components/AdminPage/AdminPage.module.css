@@ -1,0 +1,19 @@
+.page {
+  display: grid;
+  gap: var(--mds-space-5);
+  max-width: calc(var(--mds-space-12) * 18);
+}
+
+.wide {
+  max-width: none;
+}
+
+.intro {
+  margin: 0;
+  color: var(--mds-text-secondary);
+}
+
+.error {
+  margin: 0;
+  color: var(--mds-status-danger);
+}
